@@ -1,0 +1,9 @@
+---
+- name: list flux plugins
+  command: "{{ flux_util }} plugin list"
+  register: flux_plugin_list
+
+- name: Install flux Plugins
+  command: "{{ flux_util }} plugin install {{ item }}"
+  loop: "{{ flux_plugins }}"
+  when: item not in flux_plugin_list.stdout|lower

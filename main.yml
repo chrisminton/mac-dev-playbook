@@ -76,6 +76,10 @@
       when: configure_krew
       tags: ['krew']
 
+    - import_tasks: tasks/flux-plugins.yml
+      when: configure_flux
+      tags: ['flux']
+
     - import_tasks: tasks/chef.yml
       when: configure_chef
       tags: ['chef']

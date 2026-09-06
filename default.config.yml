@@ -35,6 +35,7 @@ dotfiles_files:
   - .p10k.zsh
   - .ssh/config
   - .tmux.conf
+  - .terraformrc
   - .vimrc
   - .zshrc
 
@@ -201,6 +202,12 @@ helm_plugins:
     path: https://github.com/hypnoglow/helm-s3
   - name: release
     path: https://github.com/sstarcher/helm-release
+
+# Flux plugins
+flux_util: "{{ homebrew_prefix }}/bin/flux"
+flux_plugins:
+  - operator
+  - schema
 
 # K8s
 kubectl_util: "{{ homebrew_prefix }}/bin/kubectl"
